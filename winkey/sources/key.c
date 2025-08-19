@@ -52,7 +52,7 @@ LRESULT CALLBACK    KeyboardProc(int code, WPARAM wParam, LPARAM lParam)
                     printf("\n--------[%s]--------\n", windowTitle);
                     fprintf(LogFile, "\n--------[%s]--------\n", windowTitle);
                 }
-            }
+            } 
 
 
             KBDLLHOOKSTRUCT*    kb = (KBDLLHOOKSTRUCT *)lParam;
@@ -172,66 +172,3 @@ void    RemoveKeyHook(void)
         g_Hook = NULL;
     }
 }
-
-// SHIFT : 160
-// ALT   : 164
-// typedef struct tagMSG 
-// {
-//     HWND   hwnd;
-//     UINT   message;
-//     WPARAM wParam;
-//     LPARAM lParam;
-//     DWORD  time;
-//     POINT  pt;
-//     DWORD  lPrivate;
-//
-// }   MSG;
-
-
-            
-//             // Afficher le nom de la fenêtre active
-//             HWND foregroundWindow = GetForegroundWindow();
-//             if (foregroundWindow)
-//             {
-//                 char windowTitle[256] = {0};
-//                 GetWindowTextA(foregroundWindow, windowTitle, 256);
-//                 printf("Fenêtre active: %s\n", windowTitle);
-//                 printf("---------------------------\n");
-//             }
-
-
-// ## Explications détaillées
-
-// 1. **Vérification du code**
-//    - `if (code >= 0)` : Ne traite que les codes valides
-
-// 2. **Filtrage des événements clavier**
-//    - `if (wParam == WM_KEYDOWN || wParam == WM_SYSKEYDOWN)` : Ne traite que les touches pressées, pas les relâchements
-
-// 3. **Extraction des informations**
-//    - `KBDLLHOOKSTRUCT* kbStruct = (KBDLLHOOKSTRUCT*)lParam` : Récupère les données de la touche
-//    - `vkCode` contient le code de touche virtuelle
-
-// 4. **Traduction du code virtuel en caractère**
-//    - `WCHAR buffer[8]` : Buffer pour stocker les caractères résultants
-//    - `GetKeyboardState()` : Récupère l'état actuel du clavier (touches modificatrices, etc.)
-//    - `ToUnicodeEx()` : Convertit le code virtuel en caractères Unicode en tenant compte de la disposition du clavier
-
-// 5. **Affichage du caractère ou de la touche spéciale**
-//    - Si `ToUnicodeEx()` réussit : Affiche le caractère
-//    - Sinon : Identifie et affiche le nom de la touche spéciale
-
-// 6. **Affichage du contexte (fenêtre active)**
-//    - `GetForegroundWindow()` : Obtient la fenêtre active
-//    - `GetWindowTextA()` : Obtient le titre de cette fenêtre
-
-// 7. **Mécanisme de sortie**
-//    - Si Escape est pressé : Appelle `PostQuitMessage(0)` pour sortir de la boucle GetMessage
-
-// Cette implémentation répond à votre besoin tout en offrant:
-// - Un affichage propre dans le terminal
-// - Une gestion des caractères et des touches spéciales
-// - Le contexte de la fenêtre active
-// - Une méthode pour quitter proprement le programme
-
-// Vous pourrez facilement adapter ce code pour écrire dans un fichier log plutôt que sur le terminal.
