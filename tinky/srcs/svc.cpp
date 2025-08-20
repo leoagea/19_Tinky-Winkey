@@ -1,5 +1,8 @@
 #include "tinky.h"
 
+#pragma warning(push)
+#pragma warning(disable: 4738)  // storing 32-bit float result in memory
+
 SERVICE_STATUS g_ServiceStatus = {0};
 SERVICE_STATUS_HANDLE g_ServiceStatusHandle = NULL;
 HANDLE g_ServiceStopEvent = INVALID_HANDLE_VALUE;
@@ -132,7 +135,7 @@ DWORD WINAPI WorkerThreadRoutine(LPVOID lpParam)
 	return 0;
 }
 
-static void ServiceControlHandler(DWORD control)
+VOID WINAPI ServiceControlHandler(DWORD control)
 {
 	switch (control) {
 		case SERVICE_CONTROL_STOP:
@@ -174,7 +177,7 @@ static void ServiceControlHandler(DWORD control)
 	}
 }
 
-void ServiceMain(DWORD argc, LPTSTR *argv)
+VOID WINAPI ServiceMain(DWORD argc, LPTSTR *argv)
 {
 	(void)argc; // Unused parameter
 	(void)argv; // Unused parameter
@@ -250,3 +253,5 @@ void ServiceMain(DWORD argc, LPTSTR *argv)
 
 	DebugLogToFile("Service has stopped");
 }
+
+#pragma warning(pop)

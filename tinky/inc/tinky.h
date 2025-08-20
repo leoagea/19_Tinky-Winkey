@@ -28,6 +28,17 @@
 #include <shlwapi.h>  // For PathRemoveFileSpec, PathAppend
 
 /*#############################################################################
+# Pragma Linker Directives
+#############################################################################*/
+
+#pragma comment(lib, "shlwapi.lib")
+#pragma comment(lib, "advapi32.lib")
+#pragma comment(lib, "user32.lib")
+#pragma comment(lib, "shell32.lib")
+#pragma comment(lib, "wtsapi32.lib")
+#pragma comment(lib, "userenv.lib")
+
+/*#############################################################################
 # Defines
 #############################################################################*/
 
@@ -57,7 +68,8 @@ void Delete();
 # Service Implementation Methods / svc.cpp
 #############################################################################*/
 
-void ServiceMain(DWORD argc, LPTSTR *argv);
+VOID WINAPI ServiceControlHandler(DWORD control);
+VOID WINAPI ServiceMain(DWORD argc, LPTSTR *argv);
 
 /*#############################################################################
 # Utils Methods / Utils.cpp

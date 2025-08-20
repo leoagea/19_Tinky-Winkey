@@ -47,10 +47,13 @@ void DebugLogToFile(const std::string& message) {
 	if (logFile.is_open()) {
 		auto now = std::chrono::system_clock::now();
 		auto time_t = std::chrono::system_clock::to_time_t(now);
-		std::tm tm;
-		localtime_s(&tm, &time_t);
-
-		logFile << std::put_time(&tm, "[%Y-%m-%d %H:%M:%S] ") << message << std::endl;
+		
+		std::tm tm_buf;
+		if (localtime_s(&tm_buf, &time_t) == 0) {
+			logFile << "[" << std::put_time(&tm_buf, "%Y-%m-%d %H:%M:%S") << "] " << message << std::endl;
+		} else {
+			logFile << "[TIMESTAMP_ERROR] " << message << std::endl;
+		}
 		logFile.close();
 	}
 }
